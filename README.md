@@ -1,44 +1,52 @@
-Weather Checker Application
+# Weather Checker
 
-What is this project?
-This project is a small web application written in Python using Streamlit.
-It allows a user to enter a city name and see the current temperature, humidity,
-and simple visualizations of the weather.
+A small web app that shows the current weather and a 24-hour temperature forecast for any city.
 
-Why does this project exist?
-This project was built as part of a Python course to practice REST API calls,
-working with JSON data, building a simple web UI, and visualizing data.
+**Live app:** https://weatherchecker-n3fbtbypv92ryrgufaporc.streamlit.app/
 
-Which file should be executed?
-The main file to run is main.py.
+The app may be asleep if it has not been used recently. Click "Yes, get this app back up!" and wait for it to load.
 
-Streamlit public app
-This app will be deployed to Streamlit Cloud.
-The public link: https://weatherchecker-n3fbtbypv92ryrgufaporc.streamlit.app/
+## What it does
 
-Why is secrets.toml used?
-The OpenWeatherMap API requires an API key.
-This key is private and must not be uploaded to GitHub.
-For this reason, the API key is stored in a secrets.toml file.
+1. The user enters a city name.
+2. The app requests live data from the OpenWeatherMap REST API.
+3. It shows the current temperature and humidity in an interactive Plotly chart.
+4. It shows the forecast for about the next 24 hours, in 3-hour steps, in a Matplotlib line chart.
 
-How to run the project locally
+If the city is not found or the API returns an error, the app shows a message.
 
-Requirements:
-- Python 3.10 or higher
-- Poetry installed
+## Why I built it
 
-Step 1: Install dependencies
-Run the following command in the terminal:
-poetry install
+This was a Python course project to practise calling a REST API, reading JSON, building a simple interface, plotting data and deploying an app.
 
-Step 2: Add your OpenWeatherMap API key
-Create a file called .streamlit/secrets.toml inside the project folder.
-Inside that file, add the following line:
-api_key = "YOUR_OPENWEATHERMAP_API_KEY"
+## Tools
 
-Step 3: Run the app
-Run the following command in the terminal:
-poetry run streamlit run main.py
+Python, Streamlit, Requests, Plotly, Matplotlib, Poetry
 
-Open a browser and go to:
-http://localhost:8501
+## Run it locally
+
+You need Python 3.10 or higher, Poetry, and a free OpenWeatherMap API key.
+
+1. Install the dependencies:
+
+   ```bash
+   poetry install
+   ```
+
+2. Create a file named `.streamlit/secrets.toml` in the project folder containing:
+
+   ```toml
+   api_key = "YOUR_OPENWEATHERMAP_API_KEY"
+   ```
+
+   This file is listed in `.gitignore` and must not be uploaded.
+
+3. Start the app:
+
+   ```bash
+   poetry run streamlit run main.py
+   ```
+
+4. Open http://localhost:8501 in a browser.
+
+The file to run is `main.py`.
